@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deep: #051524;
+  --color-navy: #0B243A;
+  --color-cream: #F2EDE2;
+  --color-warm-white: #F4F0E8;
+  --color-gold: #C9A96E;
+  --color-rust: #bd0000ff;
+  --color-text-dark: #222222;
+  --color-text-body: #444444;
+  --font-display: "Alegreya Sans", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain texture overlay */
+.grain-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Section padding */
+.section-pad {
+  padding: clamp(6rem, 12vw, 10.5rem) clamp(2rem, 6vw, 8rem);
+}
+
+/* Hero — plaster texture background */
+.hero-plaster {
+  position: relative; overflow: hidden;
+  background-image: url('/hero-plaster-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Navy section gradient */
+.navy-gradient {
+  background: linear-gradient(180deg, #051524 0%, #0B243A 100%);
+  position: relative;
+}
+.navy-gradient::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 50% at 50% 40%, rgba(20,40,65,0.4), transparent 70%);
+}
+
+/* Shared image color grading — referenced by parallax sections */
+:root {
+  --image-grade: saturate(0.82) brightness(0.92) contrast(1.05);
+  --image-tint-dark: rgba(10,18,32,0.52);
+}
+
+/* CTA hover fill */
+.cta-hover {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.cta-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(201,169,110,0.1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+.cta-hover:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* Parchment texture for light sections */
+.parchment {
+  position: relative;
+}
+.parchment::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' fill='%23d4c5a9'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 512px 512px;
+  mix-blend-mode: multiply;
+}
+
+/* Card expand transition */
+.card-expand {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s ease, margin-top 0.35s ease;
+  margin-top: 0;
+}
+.card-expand.open {
+  max-height: 600px; margin-top: 1.5rem;
+}
+
+/* Accordion body transition */
+.accordion-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.accordion-body.open {
+  max-height: 300px; padding-bottom: 1.75rem;
+}
